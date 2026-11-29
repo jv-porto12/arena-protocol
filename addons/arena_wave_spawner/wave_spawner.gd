@@ -64,12 +64,7 @@ func _ready() -> void:
 	timer.timeout.connect(_spawn_enemy)
 	timer.start()
 
-	print("WaveSpawner initialized")
-
-
 func _spawn_enemy() -> void:
-	print("WaveSpawner spawn function called")
-
 	if benchmark_mode and spawn_count >= benchmark_spawn_limit:
 		timer.stop()
 		return

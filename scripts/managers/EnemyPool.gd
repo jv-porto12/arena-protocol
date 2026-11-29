@@ -64,13 +64,6 @@ func get_enemy(
 		total_reused += 1
 
 	enemy.activate_enemy(spawn_position)
-	
-	print(
-	"Enemy acquired | Active: ", enemy.active,
-	" | Visible: ", enemy.visible,
-	" | Position: ", enemy.global_position,
-	" | In tree: ", enemy.is_inside_tree()
-)
 
 	return enemy
 
