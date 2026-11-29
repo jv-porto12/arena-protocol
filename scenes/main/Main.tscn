@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://ca76p4piawmx2" path="res://scripts/factories/EnemyFactory.gd" id="2_q24mn"]
 [ext_resource type="Script" uid="uid://gxoav2uto11s" path="res://scripts/managers/CommandManager.gd" id="4_gyg6b"]
 [ext_resource type="Script" uid="uid://06lyi4a0crg" path="res://addons/arena_wave_spawner/wave_spawner.gd" id="5_dc040"]
+[ext_resource type="Script" uid="uid://b85rkrinos8oi" path="res://scripts/managers/EnemyPool.gd" id="6_1rhdn"]
 
 [node name="Main" type="Node2D" unique_id=319317457]
 script = ExtResource("1_q24mn")
@@ -25,6 +26,21 @@ offset_right = 168.0
 offset_bottom = 43.0
 text = "Score: 0"
 
+[node name="EnemiesLabel" type="Label" parent="HUD" unique_id=1545835782]
+offset_left = 28.0
+offset_top = 60.0
+offset_right = 187.0
+offset_bottom = 83.0
+text = "Enemies Collected: 0"
+
+[node name="MilestoneLabel" type="Label" parent="HUD" unique_id=1935120440]
+visible = false
+offset_left = 435.0
+offset_top = 30.0
+offset_right = 586.0
+offset_bottom = 53.0
+text = "Milestone Reached!"
+
 [node name="Beacons" type="Node2D" parent="." unique_id=340116368]
 
 [node name="CommandManager" type="Node" parent="." unique_id=1035486088]
@@ -34,4 +50,11 @@ script = ExtResource("4_gyg6b")
 script = ExtResource("5_dc040")
 enemy_factory_path = NodePath("../EnemyFactory")
 enemy_container_path = NodePath("../Enemies")
+enemy_pool_path = NodePath("../EnemyPool")
+difficulty_step = 0.0
 metadata/_custom_type_script = "uid://06lyi4a0crg"
+
+[node name="EnemyPool" type="Node" parent="." unique_id=2069550291]
+script = ExtResource("6_1rhdn")
+enemy_factory_path = NodePath("../EnemyFactory")
+enemy_container_path = NodePath("../Enemies")
