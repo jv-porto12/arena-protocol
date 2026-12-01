@@ -1,7 +1,7 @@
 extends EnemyState
 
-const DETECTION_RANGE: float = 250.0
-const ATTACK_RANGE: float = 24.0
+const DETECTION_RANGE: float = 500.0
+const ATTACK_RANGE: float = 130.0
 
 func update(delta: float) -> void:
 	if not is_instance_valid(enemy.player):

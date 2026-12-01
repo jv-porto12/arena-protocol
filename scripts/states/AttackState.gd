@@ -1,6 +1,6 @@
 extends EnemyState
 
-const ATTACK_RANGE: float = 24.0
+const ATTACK_RANGE: float = 130.0
 var time_until_attack: float = 0.0
 
 func enter() -> void:
