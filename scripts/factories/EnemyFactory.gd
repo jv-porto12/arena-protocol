@@ -22,16 +22,25 @@ func create_enemy(
 			enemy.move_speed = 100.0
 			enemy.score_value = 10
 			enemy.modulate = Color("#FF2020")
+			enemy.attack_damage = 10
+			enemy.attack_cooldown = 1.5
+			enemy.max_health = 30
 			
 		EnemyType.FAST:
 			enemy.move_speed = 180.0
 			enemy.score_value = 20
 			enemy.modulate = Color("#B22222")
+			enemy.attack_damage = 5
+			enemy.attack_cooldown = 0.8
+			enemy.max_health = 20
 			
 		EnemyType.TANK:
 			enemy.move_speed = 50.0
 			enemy.score_value = 30
 			enemy.modulate = Color("#600018")
+			enemy.attack_damage = 20
+			enemy.attack_cooldown = 2.5
+			enemy.max_health = 100
 
 	enemy.position = spawn_position
 		

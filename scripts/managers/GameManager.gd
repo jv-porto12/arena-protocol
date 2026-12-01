@@ -7,7 +7,7 @@ signal milestone_reached(milestone: int)
 var score: int = 0
 var enemies_collected: int = 0
 
-const MILESTONE_INTERVAL: int = 3
+const MILESTONE_INTERVAL: int = 10
 
 func add_score(points: int) -> void:
 	score += points

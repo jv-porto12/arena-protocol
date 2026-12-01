@@ -12,7 +12,11 @@ const AttackState = preload(
 
 @export var move_speed: float = 100.0
 @export var score_value: int = 10
+@export var attack_damage: int = 10
+@export var attack_cooldown: float = 1.5
+@export var max_health: int = 30
 
+var current_health: int = 30
 var player: CharacterBody2D
 
 # Object Pooling
@@ -28,6 +32,8 @@ var current_state_name: String = ""
 
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
+	
+	current_health = max_health
 
 	player = get_tree().get_first_node_in_group(
         "player"
@@ -60,29 +66,25 @@ func change_state(new_state: String) -> void:
 
 	current_state.enter()
 
+
 func _on_body_entered(body: Node2D) -> void:
-	if not active or being_removed:
+	if not active:
 		return
 
 	if body.is_in_group("player"):
-		being_removed = true
-
-		GameManager.enemy_collected(score_value)
-
-		if is_instance_valid(pool) and pool.use_pooling:
-			pool.call_deferred("release_enemy", self)
-		else:
-			queue_free()
+		pass
 
 func activate_enemy(spawn_position: Vector2) -> void:
 	global_position = spawn_position
 
 	being_removed = false
+	current_health = max_health
 	active = true
 	visible = true
 
 	set_physics_process(true)
 	set_deferred("monitoring", true)
+	set_deferred("monitorable", true)
 
 	change_state("idle")
 
@@ -92,3 +94,27 @@ func deactivate_for_pool() -> void:
 
 	set_physics_process(false)
 	set_deferred("monitoring", false)
+	set_deferred("monitorable", false)
+	
+func take_damage(amount: int) -> void:
+	if not active or being_removed or amount <= 0:
+		return
+
+	current_health = max(current_health - amount, 0)
+
+	if current_health <= 0:
+		die()
+
+func die() -> void:
+	if being_removed:
+		return
+
+	being_removed = true
+
+	GameManager.enemy_collected(score_value)
+
+	if is_instance_valid(pool) and pool.use_pooling:
+		pool.call_deferred("release_enemy", self)
+	else:
+		queue_free()
+		

@@ -1,4 +1,3 @@
-
 extends EnemyState
 
 const DETECTION_RANGE: float = 250.0

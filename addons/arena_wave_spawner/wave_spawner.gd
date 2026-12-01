@@ -72,7 +72,6 @@ func _spawn_enemy() -> void:
 	var enemy_type: int
 	var spawn_position: Vector2
 
-	# Choose enemy type and spawn position
 	if benchmark_mode:
 		enemy_type = benchmark_random.randi_range(0, 2)
 
@@ -100,7 +99,6 @@ func _spawn_enemy() -> void:
 			)
 		)
 
-	# Object Pooling integration
 	if enemy_pool.use_pooling:
 		enemy_pool.get_enemy(
 			enemy_type,
@@ -116,7 +114,6 @@ func _spawn_enemy() -> void:
 
 	spawn_count += 1
 
-	# Difficulty progression
 	if spawn_count % max(difficulty_every, 1) == 0:
 		timer.wait_time = max(
 			minimum_interval,

@@ -1,4 +1,3 @@
-
 extends Node
 
 @export var use_pooling: bool = true
@@ -19,7 +18,6 @@ var available_enemies: Dictionary = {
 var total_created: int = 0
 var total_reused: int = 0
 
-
 func _ready() -> void:
 	enemy_factory = get_node(enemy_factory_path)
 	enemy_container = get_node(enemy_container_path)
@@ -27,14 +25,12 @@ func _ready() -> void:
 	if use_pooling:
 		initialize_pool()
 
-
 func initialize_pool() -> void:
 	for enemy_type in range(3):
 		for i in range(initial_pool_size):
 			var enemy = create_new_enemy(enemy_type)
 			deactivate_enemy(enemy)
 			available_enemies[enemy_type].append(enemy)
-
 
 func create_new_enemy(enemy_type: int) -> Area2D:
 	var enemy = enemy_factory.create_enemy(
@@ -51,10 +47,7 @@ func create_new_enemy(enemy_type: int) -> Area2D:
 
 	return enemy
 
-func get_enemy(
-	enemy_type: int,
-	spawn_position: Vector2
-) -> Area2D:
+func get_enemy(enemy_type: int, spawn_position: Vector2) -> Area2D:
 	var enemy: Area2D
 
 	if available_enemies[enemy_type].is_empty():
@@ -69,7 +62,6 @@ func get_enemy(
 
 func deactivate_enemy(enemy: Area2D) -> void:
 	enemy.deactivate_for_pool()
-
 
 func release_enemy(enemy: Area2D) -> void:
 	if not is_instance_valid(enemy):

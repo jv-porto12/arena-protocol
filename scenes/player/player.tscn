@@ -17,3 +17,6 @@ uv = PackedVector2Array(-127.99998, 9.536743e-07, 2.2888184e-05, 9.536743e-07, 2
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1945607170]
 position = Vector2(64, 64)
 shape = SubResource("RectangleShape2D_udn2f")
+
+[node name="BulletSpawn" type="Marker2D" parent="." unique_id=1556263579]
+position = Vector2(64, 64)
