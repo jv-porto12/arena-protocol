@@ -76,6 +76,17 @@ horizontal_alignment = 1
 layout_mode = 2
 text = "RESTART"
 
+[node name="PoolStatisticsLabel" type="Label" parent="HUD" unique_id=1536594920]
+offset_left = 810.0
+offset_top = 18.0
+offset_right = 942.0
+offset_bottom = 145.0
+text = "POOL STATISTICS
+Created: 0
+Reused: 0
+Discarded: 0
+Cached: 0"
+
 [node name="Beacons" type="Node2D" parent="." unique_id=340116368]
 
 [node name="CommandManager" type="Node" parent="." unique_id=1035486088]
@@ -93,5 +104,6 @@ metadata/_custom_type_script = "uid://06lyi4a0crg"
 
 [node name="EnemyPool" type="Node" parent="." unique_id=2069550291]
 script = ExtResource("6_1rhdn")
+use_pooling = false
 enemy_factory_path = NodePath("../EnemyFactory")
 enemy_container_path = NodePath("../Enemies")

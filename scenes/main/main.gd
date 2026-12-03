@@ -11,6 +11,11 @@ const PlaceBeaconCommand = preload("res://scripts/commands/PlaceBeaconCommand.gd
 @onready var health_bar: ProgressBar = $HUD/HealthBar
 @onready var game_over_panel: PanelContainer = $HUD/GameOverPanel
 @onready var restart_button: Button = $HUD/GameOverPanel/VBoxContainer/RestartButton
+@onready var enemy_pool = $EnemyPool
+@onready var pool_stats_label: Label = $HUD/PoolStatisticsLabel
+
+@export var show_pool_stats: bool = true
+var pool_stats_timer: float = 0.0
 
 func _ready() -> void:
 	GameManager.reset_score()
@@ -40,6 +45,34 @@ func _process(delta: float) -> void:
 		
 	if Input.is_action_just_pressed("redo_action"):
 		command_manager.redo_command()
+		
+	pool_stats_label.visible = show_pool_stats
+
+	if not show_pool_stats:
+		return
+
+	pool_stats_timer += delta
+
+	if pool_stats_timer < 0.5:
+		return
+
+	pool_stats_timer = 0.0
+
+	var cached_count: int = 0
+
+	for enemy_type in enemy_pool.available_enemies:
+		cached_count += enemy_pool.available_enemies[
+			enemy_type
+		].size()
+
+	pool_stats_label.text = (
+        "POOL STATISTICS"
+		+ "\nCreated: " + str(enemy_pool.total_created)
+		+ "\nReused: " + str(enemy_pool.total_reused)
+		+ "\nDiscarded: " + str(enemy_pool.total_discarded)
+		+ "\nCached: " + str(cached_count)
+	)
+
 	
 func place_beacon() -> void:
 	var command = PlaceBeaconCommand.new(
@@ -83,3 +116,9 @@ func _on_restart_pressed() -> void:
 	get_tree().paused = false
 	GameManager.reset_score()
 	get_tree().reload_current_scene()
+	
+func _unhandled_key_input(event: InputEvent) -> void:
+	if event is InputEventKey:
+		if event.pressed and not event.echo:
+			if event.keycode == KEY_ESCAPE:
+				get_tree().quit()
