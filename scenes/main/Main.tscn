@@ -97,12 +97,13 @@ script = ExtResource("5_dc040")
 enemy_factory_path = NodePath("../EnemyFactory")
 enemy_container_path = NodePath("../Enemies")
 enemy_pool_path = NodePath("../EnemyPool")
-difficulty_step = 0.0
+minimum_interval = 0.4
 player_path = NodePath("../Player")
 maximum_spawn_distance = 1000.0
 metadata/_custom_type_script = "uid://06lyi4a0crg"
 
 [node name="EnemyPool" type="Node" parent="." unique_id=2069550291]
 script = ExtResource("6_1rhdn")
+max_inactive_per_type = 4
 enemy_factory_path = NodePath("../EnemyFactory")
 enemy_container_path = NodePath("../Enemies")
