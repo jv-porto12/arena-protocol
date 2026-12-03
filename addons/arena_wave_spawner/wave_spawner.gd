@@ -23,7 +23,6 @@ extends Node
 
 var benchmark_random = RandomNumberGenerator.new()
 
-# Runtime variables
 var spawn_count: int = 0
 var timer: Timer
 
@@ -128,7 +127,6 @@ func get_spawn_position() -> Vector2:
 
 		return player.global_position + offset
 
-	# Original fixed-area spawning
 	if benchmark_mode:
 		return Vector2(
 			benchmark_random.randf_range(
