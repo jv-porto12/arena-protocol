@@ -1,7 +1,8 @@
 extends Node
 
 @export var use_pooling: bool = true
-@export_range(0, 500) var initial_pool_size: int = 30
+@export_range(0, 100) var max_inactive_per_type: int = 12
+@export_range(0, 500) var initial_pool_size: int = 0
 
 @export var enemy_factory_path: NodePath
 @export var enemy_container_path: NodePath
@@ -17,6 +18,7 @@ var available_enemies: Dictionary = {
 
 var total_created: int = 0
 var total_reused: int = 0
+var total_discarded: int = 0
 
 func _ready() -> void:
 	enemy_factory = get_node(enemy_factory_path)
@@ -71,5 +73,10 @@ func release_enemy(enemy: Area2D) -> void:
 		return
 
 	deactivate_enemy(enemy)
+	
+	if available_enemies[enemy.enemy_type].size() >= max_inactive_per_type:
+		total_discarded += 1
+		enemy.queue_free()
+		return
 
 	available_enemies[enemy.enemy_type].append(enemy)

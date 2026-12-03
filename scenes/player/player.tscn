@@ -20,3 +20,6 @@ shape = SubResource("RectangleShape2D_udn2f")
 
 [node name="BulletSpawn" type="Marker2D" parent="." unique_id=1556263579]
 position = Vector2(64, 64)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1607084147]
+zoom = Vector2(0.6, 0.6)
