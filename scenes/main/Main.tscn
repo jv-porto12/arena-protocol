@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://ca76p4piawmx2" path="res://scripts/factories/EnemyFactory.gd" id="2_q24mn"]
 [ext_resource type="Script" uid="uid://gxoav2uto11s" path="res://scripts/managers/CommandManager.gd" id="4_gyg6b"]
 [ext_resource type="Script" uid="uid://06lyi4a0crg" path="res://addons/arena_wave_spawner/wave_spawner.gd" id="5_dc040"]
+[ext_resource type="Script" uid="uid://b85rkrinos8oi" path="res://scripts/managers/EnemyPool.gd" id="6_1rhdn"]
 
 [node name="Main" type="Node2D" unique_id=319317457]
 script = ExtResource("1_q24mn")
@@ -25,6 +26,67 @@ offset_right = 168.0
 offset_bottom = 43.0
 text = "Score: 0"
 
+[node name="EnemiesLabel" type="Label" parent="HUD" unique_id=1545835782]
+offset_left = 28.0
+offset_top = 60.0
+offset_right = 187.0
+offset_bottom = 83.0
+text = "Enemies Collected: 0"
+
+[node name="MilestoneLabel" type="Label" parent="HUD" unique_id=1935120440]
+visible = false
+offset_left = 435.0
+offset_top = 30.0
+offset_right = 586.0
+offset_bottom = 53.0
+text = "Milestone Reached!"
+
+[node name="HealthBar" type="ProgressBar" parent="HUD" unique_id=514625210]
+offset_left = 20.0
+offset_top = 100.0
+offset_right = 240.0
+offset_bottom = 127.0
+value = 100.0
+
+[node name="GameOverPanel" type="PanelContainer" parent="HUD" unique_id=1841306981]
+process_mode = 2
+visible = false
+custom_minimum_size = Vector2(250, 120)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/GameOverPanel" unique_id=1846951719]
+layout_mode = 2
+
+[node name="GameOverLabel" type="Label" parent="HUD/GameOverPanel/VBoxContainer" unique_id=27310432]
+layout_mode = 2
+text = "GAME OVER"
+horizontal_alignment = 1
+
+[node name="RestartButton" type="Button" parent="HUD/GameOverPanel/VBoxContainer" unique_id=1386883504]
+layout_mode = 2
+text = "RESTART"
+
+[node name="PoolStatisticsLabel" type="Label" parent="HUD" unique_id=1536594920]
+offset_left = 810.0
+offset_top = 18.0
+offset_right = 942.0
+offset_bottom = 145.0
+text = "POOL STATISTICS
+Created: 0
+Reused: 0
+Discarded: 0
+Cached: 0"
+
 [node name="Beacons" type="Node2D" parent="." unique_id=340116368]
 
 [node name="CommandManager" type="Node" parent="." unique_id=1035486088]
@@ -34,4 +96,14 @@ script = ExtResource("4_gyg6b")
 script = ExtResource("5_dc040")
 enemy_factory_path = NodePath("../EnemyFactory")
 enemy_container_path = NodePath("../Enemies")
+enemy_pool_path = NodePath("../EnemyPool")
+minimum_interval = 0.4
+player_path = NodePath("../Player")
+maximum_spawn_distance = 1000.0
 metadata/_custom_type_script = "uid://06lyi4a0crg"
+
+[node name="EnemyPool" type="Node" parent="." unique_id=2069550291]
+script = ExtResource("6_1rhdn")
+max_inactive_per_type = 4
+enemy_factory_path = NodePath("../EnemyFactory")
+enemy_container_path = NodePath("../Enemies")

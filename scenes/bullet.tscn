@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://nvq8cpont8jj"]
+
+[ext_resource type="Script" uid="uid://cdwcppkintu2" path="res://scripts/bullet.gd" id="1_mkf8s"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_udn2f"]
+radius = 5.0
+
+[node name="Bullet" type="Area2D" unique_id=1271344051]
+collision_layer = 4
+script = ExtResource("1_mkf8s")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=559416602]
+shape = SubResource("CircleShape2D_udn2f")
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=1234999437]
+color = Color(0.9644634, 0.9491282, 1, 1)
+polygon = PackedVector2Array(0, -5, 5, 0, 0, 5, -5, 0)
