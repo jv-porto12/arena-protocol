@@ -1,7 +1,7 @@
 --- Arena Protocol ---
 
 ***YOUTUBE LINK FOR VIDEO REPORT***:
-https://youtu.be/-kbJguMFzjs
+https://youtu.be/ESH_DB93Ozk
 
 Course: INFR 3110U Game Engine Design
 Engine: Godot 4.7.2
@@ -14,11 +14,7 @@ Role: Solo Dev; everything
 
 --- Project Overview ---
 
-Arena Protocol is a top-down, 2D arena prototype developed using design principles discussed in class. The player moves through an arena while enemies of different types spawn and chase the player. Each enemy type has a distinct color, move speed, health value and score amount. 
-
-The prototype includes the 4 primary technical systems. A GameManager Singleton for score tracking, an EnemyFactory for enemy creation, a Command system that supports 'beacon' placement with undo & redo functionality, and a custom WaveSpawner plugin that allows for configurable enemy spawning and difficulty. 
-
-Unfortunately, the project is very bare bones in its current state; The beacons don't have any functionality besides places them down and undo/redo placement, and the core gameplay loop can barely be called gameplay. With that being said, I plan to flesh this out immensely by the end of the semester. 
+Arena Protocol is a top-down, 2D survival shooter
 
 
 --- Controls ---
@@ -27,6 +23,8 @@ W/A/S/D - Movement
 Space - Place beacon
 Z - Undo previous beacon
 Y - Redo previously undone beacon
+Left Click - Shoot
+Escape - Quit
 
 
 --- Singleton Pattern - GameManager ---
@@ -90,8 +88,55 @@ The October 29 checkpoint includes working implementations of Singleton, Factory
 The project is maintained through Git and GitHub, with a standalone Windows build available through GitHub Releases.
 
 
-Planned Future Development:
-The next development phase will focus on improving existing implementations and introducing additional course concepts
+--- Object Pooling - EnemyPool ---
+
+EnemyPool separates collections for the Normal, Fast, and Tank enemy types.
+When WaveSpawner requests an enemy, EnemyPool checks whether an inactive instance is available.
+If an instance is available, it is reactivated and repositioned. Otherwise, EnemyFactory creates another enemy.
+Defeated enemies are deactivated and returned to the pool when pooling is enabled.
+
+*Dynamic Pooling Improvement*
+
+The initial implementation pre-created 30 enemies of each type, resulting in 90 instances allocated at startup.
+The final implementation uses dynamic allocation:
+	
+The pool starts with zero pre-created enemies.
+Enemies are created when requested.
+Defeated enemies can be reused.
+A configurable limit controls how many inactive enemies of each type are retained.
+Surplus inactive enemies are deleted when the cache is full.
+This reduces unnecessary initial allocations and prevents the inactive cache from growing without limit.
+
+Diagram is in the diagram folder and titled "Dynamic Pooling"
+
+
+--- Observer - Gameplay Events ---
+
+The Observer pattern is implemented through Godot's signal system.
+GameManager publishes events when the score changes, an enemy is defeated, or a milestone is reached.
+Main.gd listens for these signals and updates the HUD.
+Player health also uses signals so the health bar reacts to damage and healing.
+This separates gameplay systems from interface presentation and makes it easier to add new event listeners.
+
+Diagram is in the diagram folder and titled "Observer"
+
+
+--- State - Enemy AI ---
+
+Enemy behaviour is implemented using separate state classes derived from a shared EnemyState base class.
+
+The three states are:
+Idle: Waits until the player enters detection range.
+Chase: Moves toward the player.
+Attack: Performs melee attacks when the player is close enough.
+
+Enemy.gd stores the current state and delegates updates to it.
+State transitions occur when the player's distance from the enemy satisfies the relevant conditions.
+When a pooled enemy is reactivated, its state resets to Idle.
+Separating behaviours into state classes makes enemy AI easier to maintain and extend.
+
+Diagram is in the diagram folder and titled "State Pattern"
+
 
 --- Development Contributions ---
 
@@ -111,14 +156,35 @@ Repository management
 Windows export and release verification
 Documentation and presentation
 
-Since the project is completed individually, no group task distribution was required. The solo approach was selected to keep the prototype's scope manageable and maintain direct responsibility for integrating and testing its systems.
 
+--- Final Performance Evaluation ---
+
+The final profiling tests compared enemy spawning without Object Pooling against the updated dynamic pooling implementation.
+The dynamic pool creates enemies when needed and retains a configurable number of inactive instances for reuse, rather than preallocating 90 enemies at startup.
+Both implementations were tested under the same benchmark settings using Godot's built-in Profiler and Monitors.
+The results were evaluated using frame time, FPS, memory usage, and node count.
+The purpose of dynamic pooling is to reduce unnecessary preallocation while retaining reusable enemy instances. Although consistent frame-time improvements are not guaranteed, the implementation provides more control over resource usage and allows the inactive cache to adapt to gameplay demand.
+
+Relevant Screenshots are included in the Screenshots folder.
+
+
+--- Improvements Since the Previous Checkpoint ---
+
+The final version makes several improvements to the original implementation:
+Added a complete survival gameplay loop with player health, combat, enemy defeats, Game Over, and restart.
+Expanded EnemyFactory with combat-related configurations.
+Improved the Command system by giving beacons healing functionality.
+Expanded WaveSpawner to support player-relative spawning.
+Added Object Pooling, Observer, and State design patterns.
+Improved Object Pooling from static preallocation to dynamic allocation with configurable inactive cache limits.
+
+Since the project is completed individually, no group task distribution was required. The solo approach was selected to keep the prototype's scope manageable and maintain direct responsibility for integrating and testing its systems.
 
 --- Installation and Execution ---
 
 Standalone Windows Build:
 Open the repository's GitHub Releases section.
-Download ArenaProtocol-v0.1-Windows.zip.
+Download ArenaProtocolFinal.zip.
 Extract the archive.
 Launch ArenaProtocol.exe.
 
@@ -149,15 +215,3 @@ Used for interactive development assistance during October 27–29, 2026.
 The project uses Godot Engine and its built-in APIs.
 
 The WaveSpawner plugin was developed using Godot's editor extension API and is not a downloaded third-party plugin.
-
---- Known Limitations ---
-
-Arena Protocol is currently an architectural prototype rather than a fully developed game.
-
-Current limitations include:
-No complete combat system
-Enemy-player contact awards score rather than causing damage
-Basic enemy movement and collision handling
-Beacon placement is a demonstration of reversible commands rather than a complete gameplay mechanic
-No completed performance profiling or optimization comparison
-These limitations provide clear opportunities for future development while keeping the initial prototype focused on course requirements.
